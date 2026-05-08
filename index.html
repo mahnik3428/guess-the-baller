@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guess the Baller — NBA Trivia</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <header class="banner">
+    <div class="stripe-row" aria-hidden="true">
+      <span class="stripe stripe-red"></span>
+      <span class="stripe stripe-white"></span>
+      <span class="stripe stripe-blue"></span>
+    </div>
+    <div class="banner-inner">
+      <a href="#" class="brand" id="brandLink" aria-label="Guess the Baller — home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="14" fill="#C9082A" stroke="#FFFFFF" stroke-width="1.4"/>
+          <path d="M2 16 H30 M16 2 V30 M5 5 Q16 16 5 27 M27 5 Q16 16 27 27" stroke="#FFFFFF" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">Guess <em>the</em> Baller</span>
+      </a>
+      <div class="stats" id="stats" hidden>
+        <div class="stat">
+          <span class="stat-label">Round</span>
+          <span class="stat-value" id="roundCounter">1 / 5</span>
+        </div>
+        <div class="stat stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="totalScore">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="card home-card" id="homeCard">
+      <p class="home-eyebrow">NBA Trivia</p>
+      <h2 class="home-title">Guess <span class="accent">the</span> Baller</h2>
+      <p class="home-tag">Five players. Five clues each. The fewer you need, the more you score.</p>
+
+      <ul class="home-rules">
+        <li>
+          <span class="rule-num">01</span>
+          <span>Each player drops up to <strong>5 clues</strong>, hard&nbsp;→&nbsp;easy.</span>
+        </li>
+        <li>
+          <span class="rule-num">02</span>
+          <span>Score <strong>100 → 20</strong> based on which clue you nail it on.</span>
+        </li>
+        <li>
+          <span class="rule-num">03</span>
+          <span>Wrong guesses don't cost clues. Reveal more whenever you're stuck.</span>
+        </li>
+      </ul>
+
+      <!-- Difficulty selector -->
+      <div class="difficulty" role="radiogroup" aria-label="Difficulty">
+        <span class="difficulty-pill" id="diffPill" aria-hidden="true"></span>
+        <button class="diff-btn" data-difficulty="easy" type="button" role="radio" aria-checked="false">
+          <span class="diff-name">Easy</span>
+          <span class="diff-sub">Icons</span>
+        </button>
+        <button class="diff-btn is-active" data-difficulty="medium" type="button" role="radio" aria-checked="true">
+          <span class="diff-name">Medium</span>
+          <span class="diff-sub">Familiar stars</span>
+        </button>
+        <button class="diff-btn" data-difficulty="hard" type="button" role="radio" aria-checked="false">
+          <span class="diff-name">Hard</span>
+          <span class="diff-sub">Deep cuts</span>
+        </button>
+      </div>
+      <p class="difficulty-meta" id="difficultyMeta">5 players from a pool of <strong id="poolCount">46</strong></p>
+
+      <!-- Shoot zone: hoop + basketball button -->
+      <div class="shoot-zone" id="shootZone">
+        <!-- Hoop -->
+        <svg class="hoop-svg" viewBox="0 0 160 90" aria-hidden="true">
+          <defs>
+            <filter id="rimGlow">
+              <feGaussianBlur stdDeviation="1.5" result="blur"/>
+              <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <!-- Backboard -->
+          <rect x="133" y="3" width="22" height="32" rx="2" fill="none" stroke="#B0BED4" stroke-width="2.2"/>
+          <rect x="138" y="9"  width="12" height="17" rx="1" fill="none" stroke="#B0BED4" stroke-width="1.4"/>
+          <!-- Support arm -->
+          <line x1="122" y1="33" x2="133" y2="16" stroke="#E06010" stroke-width="3.2" stroke-linecap="round"/>
+          <!-- Rim depth shadow -->
+          <ellipse cx="80" cy="37" rx="42" ry="9" fill="none" stroke="rgba(160,50,0,0.35)" stroke-width="2.5"/>
+          <!-- Rim front -->
+          <ellipse cx="80" cy="33" rx="42" ry="9" fill="none" stroke="#F06214" stroke-width="5" stroke-linecap="round" filter="url(#rimGlow)"/>
+          <!-- Net vertical lines -->
+          <g class="net-group" stroke="#8898B8" fill="none" stroke-linecap="round">
+            <line x1="40"  y1="41" x2="50"  y2="76" stroke-width="1.3"/>
+            <line x1="52"  y1="41" x2="57"  y2="78" stroke-width="1.3"/>
+            <line x1="64"  y1="41" x2="64"  y2="79" stroke-width="1.3"/>
+            <line x1="76"  y1="41" x2="71"  y2="79" stroke-width="1.3"/>
+            <line x1="88"  y1="41" x2="78"  y2="78" stroke-width="1.3"/>
+            <line x1="100" y1="41" x2="85"  y2="76" stroke-width="1.3"/>
+            <line x1="112" y1="41" x2="92"  y2="73" stroke-width="1.3"/>
+            <!-- Horizontal net strands -->
+            <path d="M42 51 Q80 57 118 51"  stroke-width="1.1" opacity="0.85"/>
+            <path d="M45 61 Q80 67 115 61"  stroke-width="1.1" opacity="0.75"/>
+            <path d="M48 70 Q80 76 112 70"  stroke-width="1.1" opacity="0.6"/>
+            <!-- Bottom of net -->
+            <line x1="50" y1="76" x2="92" y2="76" stroke-width="1.3" opacity="0.8"/>
+          </g>
+        </svg>
+
+        <!-- Basketball (the button) -->
+        <div class="ball-wrap">
+        <button class="ball-btn" id="startBtn" aria-label="Shoot to start the game">
+          <svg class="ball-svg" viewBox="0 0 96 96" aria-hidden="true">
+            <defs>
+              <radialGradient id="ballG" cx="35%" cy="30%" r="72%">
+                <stop offset="0%"   stop-color="#F03050"/>
+                <stop offset="50%"  stop-color="#C9082A"/>
+                <stop offset="100%" stop-color="#6B0316"/>
+              </radialGradient>
+              <radialGradient id="ballShine" cx="38%" cy="28%" r="40%">
+                <stop offset="0%"   stop-color="rgba(255,255,255,0.22)"/>
+                <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+              </radialGradient>
+            </defs>
+            <circle cx="48" cy="48" r="44" fill="url(#ballG)"/>
+            <path d="M4 48H92 M48 4V92 M16 16Q48 48 16 80 M80 16Q48 48 80 80"
+                  stroke="rgba(6,16,44,0.72)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+            <circle cx="48" cy="48" r="44" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1.5"/>
+            <circle cx="48" cy="48" r="44" fill="url(#ballShine)"/>
+          </svg>
+        </button>
+        </div>
+        <p class="shoot-hint" id="shootHint" aria-hidden="true">Tap to shoot</p>
+      </div>
+    </section>
+
+    <section class="card game-card" id="gameCard" hidden>
+      <div class="card-head">
+        <button id="homeBtn" class="home-btn" type="button" aria-label="Back to home">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3m4-4L3 8l4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>Home</span>
+        </button>
+        <h2 class="card-title">Who am I?</h2>
+        <span class="pts-pill" id="ptsPill"><span class="pts-dot"></span><span id="ptsValue">100</span><span class="pts-suffix">pts</span></span>
+      </div>
+
+      <ol id="clues" class="clues"></ol>
+
+      <form id="guessForm" autocomplete="off">
+        <input
+          id="guess"
+          type="text"
+          placeholder="Type a player's name…"
+          spellcheck="false"
+          aria-label="Player name guess"
+        >
+        <button type="submit" class="btn btn-primary">Guess</button>
+      </form>
+
+      <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+
+      <div class="actions">
+        <button id="nextClue" class="btn btn-secondary" type="button">
+          <span>Reveal next clue</span>
+          <span class="btn-meta" id="nextClueMeta">next: 80 pts</span>
+        </button>
+        <button id="giveUp" class="btn btn-ghost" type="button">Give up</button>
+      </div>
+
+      <div id="answerReveal" class="answer-reveal" hidden>
+        <div class="answer-name">
+          <span class="answer-label">It was</span>
+          <strong id="answerName"></strong>
+        </div>
+        <button id="nextPlayer" class="btn btn-primary" type="button">
+          <span>Next player</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true" class="btn-arrow">
+            <path d="M3 8h10m-4-4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section class="card end-card" id="endCard" hidden>
+      <p class="end-eyebrow">Final buzzer</p>
+      <p class="final-score">
+        <span id="finalScore">0</span><span class="final-of">/<span id="finalMax">0</span></span>
+      </p>
+      <p id="finalGrade" class="final-grade"></p>
+      <button id="playAgain" class="btn btn-primary btn-jumbo" type="button">
+        <span>Play again</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true" class="btn-arrow">
+          <path d="M3 8h10m-4-4l4 4-4 4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </section>
+  </main>
+
+  <footer class="foot">Not affiliated with the NBA. Just a fan game.</footer>
+
+  <script src="players.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
